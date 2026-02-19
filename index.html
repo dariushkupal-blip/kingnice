@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dariush</title>
+</head>
+<body>
+    
+     <input type="text" id="userName" placeholder="enter your name ..">
+    <br><br>
+    <button type="button" id="btn">change text</button>
+    <p id="demo">...</p>
+</body>
+</html>
+
+<script>
+     const name = document.getElementById("demo")
+     const btn = document.getElementById("btn")
+     const input = document.getElementById("userName")
+      const demo = document.getElementById('demo')
+         input.addEventListener('input', function () {
+        if (input.value.length > 1) {
+            btn.disabled = false
+        }
+        else {
+            btn.disabled = true
+        }
+    })
+       btn.addEventListener("click", function () {
+        const txt = input.value
+        demo.innerText = `welcome ${txt}`
+        demo.style.color = "blue"
+        input.value = ''
+        btn.disabled = true
+        
+    })
+    
+    
+</script>
